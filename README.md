@@ -8,26 +8,28 @@ Zenn（https://zenn.dev/p/nislab ）に書いた記事へのリンクを並べ�
 
 `main` に push すると GitHub Actions がビルドして GitHub Pages に自動で公開する（1〜2分）。
 
+パッケージマネージャは pnpm。
+
 ## 記事を追加する（ファシの作業）
 
 書いた人から記事の URL が届いたら、何日目かと URL を渡して1行打つだけ。
 
 ```bash
-npm run add 3 https://zenn.dev/nislab/articles/xxxxxxxx
+pnpm add-entry 3 https://zenn.dev/nislab/articles/xxxxxxxx
 ```
 
 - タイトル・著者名・アイコンは Zenn から自動で取ってきて、その年のデータ（`src/data/years/<年>.json`）に書き足し、commit と push まで行う
 - 記事が Publication「nislab」に入っていなければ警告が出る（書いた人に公開設定で nislab を選んでもらう）
 - 同じ日付の記事がすでにあれば上書きする
-- push せずに結果だけ見たいときは `npm run add:dry 3 URL`（`npm run add 3 URL --no-push` は npm に `--no-push` を横取りされて効かないので使わない）
+- push せずに結果だけ見たいときは `pnpm add-entry:dry 3 URL`
 - 記事がまだ公開されていない（下書き）と「記事が見つかりません」になる。公開されてから実行する
-- 追加先はふつう今年。別の年に足すときは `YEAR=2025 npm run add 3 URL`
+- 追加先はふつう今年。別の年に足すときは `YEAR=2025 pnpm add-entry 3 URL`
+- `pnpm add` は pnpm 自身のパッケージ追加コマンドなので、スクリプト名は `add-entry` にしている
 
 ### 表示のルール
 
 - その日の0時になるまでは鍵マークが付いてクリックできない。日付が過ぎていれば、あとから足してもすぐ開ける
 - 年明け以降もすべて表示されたまま。過去の年は上の年ボタンから見られる
-- カードの見た目は 2025 年版（那須さん作）を参考にしている
 
 ### 手で追加する場合
 
@@ -61,23 +63,6 @@ npm run add 3 https://zenn.dev/nislab/articles/xxxxxxxx
 ## 手元で動かす
 
 ```bash
-npm install
-npm run dev   # http://localhost:5173/nislab-advent-calendar/
+pnpm install
+pnpm dev   # http://localhost:5173/nislab-advent-calendar/
 ```
-
-## 書く人向けのルール（2026年）
-
-- 研究室の Zenn（nislab）に参加しておく
-- 記事を作ったら、まず公開設定で Publication「nislab」を選ぶ
-- 記事の冒頭に次の2つを入れる
-
-  ```markdown
-  ## 私たちの研究室
-  https://nisk.doshisha.ac.jp/
-  ## アドベントカレンダー 〇日目
-  https://nisk-doshisha.github.io/nislab-advent-calendar/2026/
-  ```
-
-- 下書きの段階で #13-ai-hands-on にレビューを頼む（誰でもOK、1人が✅を付けたら公開してよい）
-- 担当日になったら公開して、記事の URL を #13-ai-hands-on に貼る
-- 締切：1〜6日目は 12/7、7日目以降は自分の担当日

@@ -3,13 +3,14 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "packageManager": "pnpm@12.23.0",
   "scripts": {
     "dev": "vite",
     "build": "vite build && node scripts/postbuild.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
-    "add": "node scripts/add-entry.mjs",
-    "add:dry": "node scripts/add-entry.mjs --no-push"
+    "add-entry": "node scripts/add-entry.mjs",
+    "add-entry:dry": "node scripts/add-entry.mjs --no-push"
   },
   "dependencies": {
     "lucide-react": "^0.344.0",

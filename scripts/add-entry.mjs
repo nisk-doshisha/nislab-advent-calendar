@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // ZennのURLを渡すだけで、カレンダーに記事を追加する。
 //
-//   npm run add <日付> <ZennのURL>       追加して commit & push まで行う
-//   npm run add:dry <日付> <ZennのURL>   データファイル（src/data/years/<年>.json）の書き換えだけ行う
+//   pnpm add-entry <日付> <ZennのURL>       追加して commit & push まで行う
+//   pnpm add-entry:dry <日付> <ZennのURL>   データファイル（src/data/years/<年>.json）の書き換えだけ行う
 //
-// 例: npm run add 3 https://zenn.dev/nislab/articles/xxxxxxxx
+// 例: pnpm add-entry 3 https://zenn.dev/nislab/articles/xxxxxxxx
 //
 // タイトル・著者名・アイコンは Zenn から自動で取得する。
 // 同じ日付の記事がすでにあれば上書きする。
@@ -22,7 +22,7 @@ const fail = (msg) => {
   process.exit(1);
 };
 
-// 追加先の年。ふつうは今年。別の年に足したいときは YEAR=2025 npm run add ... のように指定する。
+// 追加先の年。ふつうは今年。別の年に足したいときは YEAR=2025 pnpm add-entry ... のように指定する。
 const year = Number(process.env.YEAR || new Date().getFullYear());
 const relDataPath = `src/data/years/${year}.json`;
 const dataPath = path.join(root, relDataPath);
@@ -31,14 +31,13 @@ if (!existsSync(dataPath)) {
 }
 
 const args = process.argv.slice(2);
-// 注意: `npm run add 3 URL --no-push` のように npm 経由で渡すと、--no-push は npm に
-// 横取りされてここに届かない。push せずに試すときは `npm run add:dry 3 URL` を使う。
+// push せずに試すときは `pnpm add-entry:dry 3 URL` を使う。
 const noPush = args.includes('--no-push');
 const [dayArg, urlArg] = args.filter((a) => !a.startsWith('--'));
 
 const day = Number(dayArg);
 if (!Number.isInteger(day) || day < 1 || day > TOTAL_DAYS || !urlArg) {
-  fail(`使い方: npm run add <日付(1〜${TOTAL_DAYS})> <ZennのURL>\n  例: npm run add 3 https://zenn.dev/nislab/articles/xxxxxxxx`);
+  fail(`使い方: pnpm add-entry <日付(1〜${TOTAL_DAYS})> <ZennのURL>\n  例: pnpm add-entry 3 https://zenn.dev/nislab/articles/xxxxxxxx`);
 }
 
 const match = urlArg.match(/zenn\.dev\/[^/]+\/articles\/([A-Za-z0-9_-]+)/);
