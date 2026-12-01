@@ -1,27 +1,34 @@
 #!/usr/bin/env node
 // ZennのURLを渡すだけで、カレンダーに記事を追加する。
 //
-//   npm run add <日付> <ZennのURL>             追加して commit & push まで行う
-//   npm run add <日付> <ZennのURL> --no-push   calendar.json の書き換えだけ行う
+//   npm run add <日付> <ZennのURL>       追加して commit & push まで行う
+//   npm run add:dry <日付> <ZennのURL>   データファイル（src/data/years/<年>.json）の書き換えだけ行う
 //
 // 例: npm run add 3 https://zenn.dev/nislab/articles/xxxxxxxx
 //
 // タイトル・著者名・アイコンは Zenn から自動で取得する。
 // 同じ日付の記事がすでにあれば上書きする。
 
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const dataPath = path.join(root, 'src/data/calendar.json');
 const TOTAL_DAYS = 25;
 
 const fail = (msg) => {
   console.error(`✖ ${msg}`);
   process.exit(1);
 };
+
+// 追加先の年。ふつうは今年。別の年に足したいときは YEAR=2025 npm run add ... のように指定する。
+const year = Number(process.env.YEAR || new Date().getFullYear());
+const relDataPath = `src/data/years/${year}.json`;
+const dataPath = path.join(root, relDataPath);
+if (!existsSync(dataPath)) {
+  fail(`${relDataPath} がありません。新しい年なら、まずこのファイルを作ってください（README の「来年使うとき」）。`);
+}
 
 const args = process.argv.slice(2);
 // 注意: `npm run add 3 URL --no-push` のように npm 経由で渡すと、--no-push は npm に
@@ -56,7 +63,7 @@ const previous = data.entries.find((e) => e.day === day);
 data.entries = [...data.entries.filter((e) => e.day !== day), entry].sort((a, b) => a.day - b.day);
 writeFileSync(dataPath, JSON.stringify(data, null, 2) + '\n');
 
-console.log(`✔ ${day}日目に追加しました`);
+console.log(`✔ ${year}年 ${day}日目に追加しました`);
 console.log(`  タイトル: ${entry.title}`);
 console.log(`  著者    : ${entry.author}`);
 console.log(`  URL     : ${entry.url}`);
@@ -68,11 +75,11 @@ if (article.publication?.name !== 'nislab') {
 }
 
 if (noPush) {
-  console.log('\n（お試しモードなので commit/push はしていません。元に戻すなら: git checkout src/data/calendar.json）');
+  console.log(`\n（お試しモードなので commit/push はしていません。元に戻すなら: git checkout ${relDataPath}）`);
 } else {
   const git = (...a) => execFileSync('git', a, { cwd: root, stdio: 'inherit' });
-  // calendar.json だけをコミットする（他に変更中のファイルがあっても巻き込まない）
-  git('commit', '-q', '-m', `${day}日目を追加: ${entry.title}`, '--', 'src/data/calendar.json');
+  // その年のデータファイルだけをコミットする（他に変更中のファイルがあっても巻き込まない）
+  git('commit', '-q', '-m', `${year}年 ${day}日目を追加: ${entry.title}`, '--', relDataPath);
   try {
     git('push', '-q');
   } catch {

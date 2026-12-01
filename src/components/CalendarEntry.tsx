@@ -3,20 +3,23 @@ import type { Entry } from '../data';
 import { isFuture as isFutureDay, isToday as isTodayDay } from '../config/calendar';
 
 interface CalendarEntryProps {
+  year: number;
   day: number;
   entry?: Entry;
 }
 
-export const CalendarEntry = ({ day, entry }: CalendarEntryProps) => {
-  const isToday = isTodayDay(day);
-  const isFuture = isFutureDay(day);
+export const CalendarEntry = ({ year, day, entry }: CalendarEntryProps) => {
+  const isToday = isTodayDay(year, day);
+  const isFuture = isFutureDay(year, day);
   const isOpen = Boolean(entry) && !isFuture;
+  // その年のカレンダーが終わった（12/26以降）なら、空いている日に「準備中」は出さない
+  const isOver = new Date() >= new Date(year, 11, 26);
 
   const status = entry
     ? isFuture
       ? { label: '近日公開', className: 'bg-gray-600 text-gray-100' }
       : { label: '公開', className: 'bg-emerald-500 text-white' }
-    : isFuture
+    : isFuture || isOver
       ? null
       : { label: '準備中', className: 'bg-gray-700 text-gray-300' };
 

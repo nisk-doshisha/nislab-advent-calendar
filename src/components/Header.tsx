@@ -1,8 +1,10 @@
 import { Gift } from 'lucide-react';
-import { calendar } from '../data';
+import { years, type Calendar } from '../data';
 import { CALENDAR_CONFIG } from '../config/calendar';
 
-export const Header = () => {
+export const Header = ({ calendar }: { calendar: Calendar }) => {
+  const base = import.meta.env.BASE_URL;
+
   return (
     <header className="relative z-10 pt-10 pb-8 px-6 text-center">
       <div className="mx-auto mb-4 w-14 h-14 rounded-full bg-gradient-to-br from-red-500 to-emerald-500 flex items-center justify-center shadow-lg">
@@ -33,6 +35,23 @@ export const Header = () => {
           研究室ホームページ
         </a>
       </p>
+      {years.length > 1 && (
+        <nav className="mt-4 flex justify-center gap-2 text-sm" aria-label="年の切り替え">
+          {years.map((y) => (
+            <a
+              key={y}
+              href={`${base}${y}/`}
+              className={`px-3 py-1 rounded-full border ${
+                y === calendar.year
+                  ? 'border-amber-300 text-amber-200 bg-amber-300/10'
+                  : 'border-gray-600 text-gray-400 hover:text-gray-200'
+              }`}
+            >
+              {y}
+            </a>
+          ))}
+        </nav>
+      )}
     </header>
   );
 };
