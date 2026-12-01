@@ -8,6 +8,13 @@
       "icon_url": "https://res.cloudinary.com/zenn/image/fetch/s--sa8EgA78--/c_limit%2Cf_auto%2Cfl_progressive%2Cq_auto%2Cw_70/https://static.zenn.studio/user-upload/avatar/05c13a8aaa.jpeg?_a=BACMTiAE",
       "title": "画像生成基盤の構築形態によるコストの比較検討",
       "url": "https://zenn.dev/nislab/articles/image-gen-cost-comparison"
+    },
+    {
+      "day": 5,
+      "author": "なぎ",
+      "icon_url": "https://res.cloudinary.com/zenn/image/fetch/s--X5eudSG1--/c_limit%2Cf_auto%2Cfl_progressive%2Cq_auto%2Cw_70/https://static.zenn.studio/user-upload/avatar/7e963540c6.jpeg?_a=BACMTiAE",
+      "title": "PayPay Api使って爆速で支払いシステム作ってみた(Nextjs app router)",
+      "url": "https://zenn.dev/naginagi124/articles/a1b4ddd405acb2"
     }
   ]
 }
