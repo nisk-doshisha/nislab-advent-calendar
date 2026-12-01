@@ -7,7 +7,21 @@ NISLab（小板・小比賀研究室）のアドベントカレンダーのサ�
 
 ## 記事を追加する（ファシの作業）
 
-書いた人から次の JSON が届くので、`src/data/calendar.json` の `entries` にそのまま貼って push する。
+書いた人から記事の URL が届いたら、何日目かと URL を渡して1行打つだけ。
+
+```bash
+npm run add 3 https://zenn.dev/nislab/articles/xxxxxxxx
+```
+
+- タイトル・著者名・アイコンは Zenn から自動で取ってきて、`src/data/calendar.json` に書き足し、commit と push まで行う
+- 記事が Publication「nislab」に入っていなければ警告が出る（書いた人に公開設定で nislab を選んでもらう）
+- 同じ日付の記事がすでにあれば上書きする
+- push せずに結果だけ見たいときは `npm run add:dry 3 URL`（`npm run add 3 URL --no-push` は npm に `--no-push` を横取りされて効かないので使わない）
+- 記事がまだ公開されていない（下書き）と「記事が見つかりません」になる。公開されてから実行する
+
+### 手で追加する場合
+
+`src/data/calendar.json` の `entries` に次の形で足して push する。
 
 ```json
 {
@@ -50,6 +64,6 @@ npm run dev   # http://localhost:5173/
   （このサイトのURL）
   ```
 
-- 下書きの段階で #13-ai-hands-on にレビューを頼む（1人見てくれたら公開してOK）
-- 公開したら上の JSON をファシに送る
+- レビューは任意（見てほしい人は下書きの段階で #13-ai-hands-on で声をかける）
+- 公開したら記事の URL を #13-ai-hands-on に貼る
 - 締切：1〜6日目は 12/7、7日目以降は自分の担当日

@@ -1,0 +1,82 @@
+#!/usr/bin/env node
+// ZennのURLを渡すだけで、カレンダーに記事を追加する。
+//
+//   npm run add <日付> <ZennのURL>             追加して commit & push まで行う
+//   npm run add <日付> <ZennのURL> --no-push   calendar.json の書き換えだけ行う
+//
+// 例: npm run add 3 https://zenn.dev/nislab/articles/xxxxxxxx
+//
+// タイトル・著者名・アイコンは Zenn から自動で取得する。
+// 同じ日付の記事がすでにあれば上書きする。
+
+import { readFileSync, writeFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const dataPath = path.join(root, 'src/data/calendar.json');
+const TOTAL_DAYS = 25;
+
+const fail = (msg) => {
+  console.error(`✖ ${msg}`);
+  process.exit(1);
+};
+
+const args = process.argv.slice(2);
+// 注意: `npm run add 3 URL --no-push` のように npm 経由で渡すと、--no-push は npm に
+// 横取りされてここに届かない。push せずに試すときは `npm run add:dry 3 URL` を使う。
+const noPush = args.includes('--no-push');
+const [dayArg, urlArg] = args.filter((a) => !a.startsWith('--'));
+
+const day = Number(dayArg);
+if (!Number.isInteger(day) || day < 1 || day > TOTAL_DAYS || !urlArg) {
+  fail(`使い方: npm run add <日付(1〜${TOTAL_DAYS})> <ZennのURL>\n  例: npm run add 3 https://zenn.dev/nislab/articles/xxxxxxxx`);
+}
+
+const match = urlArg.match(/zenn\.dev\/[^/]+\/articles\/([A-Za-z0-9_-]+)/);
+if (!match) fail(`ZennのURLとして読めませんでした: ${urlArg}`);
+const slug = match[1];
+
+const res = await fetch(`https://zenn.dev/api/articles/${slug}`);
+if (res.status === 404) fail('記事が見つかりません。まだ公開されていないか、URLが間違っています。');
+if (!res.ok) fail(`Zennから記事情報を取れませんでした（HTTP ${res.status}）`);
+const { article } = await res.json();
+
+const entry = {
+  day,
+  author: article.user?.name || article.user?.username,
+  icon_url: article.user?.avatar_small_url || article.user?.avatar_url,
+  title: article.title,
+  url: `https://zenn.dev${article.path}`,
+};
+
+const data = JSON.parse(readFileSync(dataPath, 'utf8'));
+const previous = data.entries.find((e) => e.day === day);
+data.entries = [...data.entries.filter((e) => e.day !== day), entry].sort((a, b) => a.day - b.day);
+writeFileSync(dataPath, JSON.stringify(data, null, 2) + '\n');
+
+console.log(`✔ ${day}日目に追加しました`);
+console.log(`  タイトル: ${entry.title}`);
+console.log(`  著者    : ${entry.author}`);
+console.log(`  URL     : ${entry.url}`);
+if (previous) console.log(`  ※ ${day}日目にあった「${previous.title}」を上書きしました`);
+if (article.publication?.name !== 'nislab') {
+  console.log('');
+  console.log('⚠ この記事は Publication「nislab」に入っていません。');
+  console.log('  書いた人に、記事の公開設定で「nislab」を選んでもらってください。');
+}
+
+if (noPush) {
+  console.log('\n（お試しモードなので commit/push はしていません。元に戻すなら: git checkout src/data/calendar.json）');
+} else {
+  const git = (...a) => execFileSync('git', a, { cwd: root, stdio: 'inherit' });
+  // calendar.json だけをコミットする（他に変更中のファイルがあっても巻き込まない）
+  git('commit', '-q', '-m', `${day}日目を追加: ${entry.title}`, '--', 'src/data/calendar.json');
+  try {
+    git('push', '-q');
+  } catch {
+    fail('commit はできましたが push に失敗しました。`git pull --rebase` してから `git push` してください。');
+  }
+  console.log('\n✔ push しました。1〜2分でサイトに反映されます。');
+}
