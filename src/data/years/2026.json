@@ -1,5 +1,13 @@
 {
   "title": "NISLab Advent Calendar 2026",
   "description": "同志社大学 ネットワーク情報システム研究室（NISLab／小板・小比賀研究室）のメンバーが、12月1日から25日まで毎日1本ずつZennに技術記事を公開します。各日付のカードをクリックすると、その日の記事を読めます。",
-  "entries": []
+  "entries": [
+    {
+      "day": 2,
+      "author": "kondai",
+      "icon_url": "https://res.cloudinary.com/zenn/image/fetch/s--WMAZ60z3--/c_limit%2Cf_auto%2Cfl_progressive%2Cq_auto%2Cw_70/https://static.zenn.studio/user-upload/avatar/b13045d71f.jpeg?_a=BACMTiAE",
+      "title": "AI に「実装しました」の先まで頼む。動かして、確かめる！",
+      "url": "https://zenn.dev/nislab/articles/9d8b6477b8f961"
+    }
+  ]
 }
