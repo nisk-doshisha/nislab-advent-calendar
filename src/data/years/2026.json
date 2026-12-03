@@ -3,6 +3,13 @@
   "description": "同志社大学 ネットワーク情報システム研究室（NISLab／小板・小比賀研究室）のメンバーが、12月1日から25日まで毎日1本ずつZennに技術記事を公開します。各日付のカードをクリックすると、その日の記事を読めます。",
   "entries": [
     {
+      "day": 1,
+      "author": "なぎ",
+      "icon_url": "https://res.cloudinary.com/zenn/image/fetch/s--X5eudSG1--/c_limit%2Cf_auto%2Cfl_progressive%2Cq_auto%2Cw_70/https://static.zenn.studio/user-upload/avatar/7e963540c6.jpeg?_a=BACMTiAE",
+      "title": "そのリリースノート、負担になっていませんか？",
+      "url": "https://zenn.dev/nislab/articles/8be2bfee9b00a8"
+    },
+    {
       "day": 2,
       "author": "kondai",
       "icon_url": "https://res.cloudinary.com/zenn/image/fetch/s--WMAZ60z3--/c_limit%2Cf_auto%2Cfl_progressive%2Cq_auto%2Cw_70/https://static.zenn.studio/user-upload/avatar/b13045d71f.jpeg?_a=BACMTiAE",
