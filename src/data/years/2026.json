@@ -15,6 +15,13 @@
       "icon_url": "https://res.cloudinary.com/zenn/image/fetch/s--WMAZ60z3--/c_limit%2Cf_auto%2Cfl_progressive%2Cq_auto%2Cw_70/https://static.zenn.studio/user-upload/avatar/b13045d71f.jpeg?_a=BACMTiAE",
       "title": "AI に「実装しました」の先まで頼む。動かして、確かめる！",
       "url": "https://zenn.dev/nislab/articles/9d8b6477b8f961"
+    },
+    {
+      "day": 4,
+      "author": "kk-ro",
+      "icon_url": "https://res.cloudinary.com/zenn/image/fetch/s--9ZoRE_4J--/c_limit%2Cf_auto%2Cfl_progressive%2Cq_auto%2Cw_70/https://static.zenn.studio/user-upload/avatar/ec802276b4.jpeg?_a=BACMTiAE",
+      "title": "サンタになって家から出られなくなるドット絵脱出ゲームを作った",
+      "url": "https://zenn.dev/nislab/articles/santa_escape_pixel_game"
     }
   ]
 }
