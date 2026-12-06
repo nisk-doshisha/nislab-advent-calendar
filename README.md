@@ -1,74 +1,28 @@
 # NISLab Advent Calendar
 
-NISLab（小板・小比賀研究室）のアドベントカレンダーのサイト。毎年 12/1〜25 に研究室メンバーが
-Zenn（https://zenn.dev/p/nislab ）に書いた記事へのリンクを並べる。1つのリポジトリで毎年使い回す。
+NISLab（小板・小比賀研究室）のメンバーが、毎年12月1日〜25日にZennで公開した記事を掲載します。
 
-- トップ（最新の年）: https://nisk-doshisha.github.io/nislab-advent-calendar/
-- 年ごとのページ: https://nisk-doshisha.github.io/nislab-advent-calendar/2026/
+[カレンダーを開く](https://nisk-doshisha.github.io/nislab-advent-calendar/)
 
-`main` に push すると GitHub Actions がビルドして GitHub Pages に自動で公開する（1〜2分）。
+## 記事を登録する
 
-パッケージマネージャは pnpm。
+記事の冒頭には、研究室サイトと開催年のカレンダーへのリンクを載せてください。 [過去記事の例](https://zenn.dev/nislab/articles/8be2bfee9b00a8)
 
-## 記事を追加する
+1. [Zennのnislab](https://zenn.dev/p/nislab) で記事を公開します。
+2. GitHubの [記事を登録](https://github.com/nisk-doshisha/nislab-advent-calendar/actions/workflows/register-entry.yaml) を開き、**Run workflow** を押します。
+3. **担当日（1〜25）** と **記事URL** を入力して実行します。成功するとカレンダーに反映されます。結果は実行画面の **Summary** で確認できます。
 
-Zennの「nislab」で記事を公開したら、GitHubの [記事を登録](https://github.com/nisk-doshisha/nislab-advent-calendar/actions/workflows/register-entry.yaml) を開き、**Run workflow** を押す。担当日（1〜25）と記事URLを入力して実行すると、カレンダーに自動で反映される。結果は実行画面の **Summary** から確認できる。
+登録済みの日に別の記事を指定すると、上書きせずに止まります。登録が難しい場合や、掲載内容の修正・削除を希望する場合は、担当日と記事URLをファシに共有してください。
 
-別の記事が登録済みの日は上書きしない。Actionsを実行できない場合は、担当日と記事URLをファシに共有する。
+## 運用担当向け
 
-### コマンドで追加する（ファシの作業）
+- **新しい開催年の準備**。`src/data/years/` の既存ファイルをひな形に、対象年のファイルを作り、年の表記を更新して記事一覧を空にします。`main` に反映すると、その年のページが公開されます。
+- **記事の差し替え**。`main` を最新にしてから `pnpm add-entry <担当日> <記事URL>` を実行すると、その日の記事を上書きします。過去の開催年を対象にする場合は、環境変数 `YEAR` で指定します。
+- **記事の削除**。`src/data/years/` の対象年のファイルから該当記事を削除し、`main` に反映します。
 
-書いた人から記事の URL が届いたら、何日目かと URL を渡して1行打つだけ。
-
-```bash
-pnpm add-entry 3 https://zenn.dev/nislab/articles/xxxxxxxx
-```
-
-- タイトル・著者名・アイコンは Zenn から自動で取ってきて、その年のデータ（`src/data/years/<年>.json`）に書き足し、commit と push まで行う
-- 記事が Publication「nislab」に入っていなければ警告が出る（書いた人に公開設定で nislab を選んでもらう）
-- 同じ日付の記事がすでにあれば上書きする
-- push せずに結果だけ見たいときは `pnpm add-entry:dry 3 URL`
-- 記事がまだ公開されていない（下書き）と「記事が見つかりません」になる。公開されてから実行する
-- 追加先はふつう今年。別の年に足すときは `YEAR=2025 pnpm add-entry 3 URL`
-- `pnpm add` は pnpm 自身のパッケージ追加コマンドなので、スクリプト名は `add-entry` にしている
-
-### 表示のルール
-
-- その日の0時になるまでは鍵マークが付いてクリックできない。日付が過ぎていれば、あとから足してもすぐ開ける
-- 年明け以降もすべて表示されたまま。過去の年は上の年ボタンから見られる
-
-### 手で追加する場合
-
-`src/data/years/<年>.json` の `entries` に次の形で足して push する。
-
-```json
-{
-  "day": 1,
-  "author": "Zennのユーザー名",
-  "icon_url": "Zennのアイコン画像URL",
-  "title": "記事のタイトル",
-  "url": "https://zenn.dev/nislab/articles/..."
-}
-```
-
-## 来年使うとき
-
-`src/data/years/2027.json` を作って push するだけ。
-
-```json
-{
-  "title": "NISLab Advent Calendar 2027",
-  "description": "同志社大学 ネットワーク情報システム研究室（NISLab／小板・小比賀研究室）のメンバーが、12月1日から25日まで毎日1本ずつZennに技術記事を公開します。各日付のカードをクリックすると、その日の記事を読めます。",
-  "entries": []
-}
-```
-
-- トップページが自動で 2027 年になり、`/2027/` のページもできる。過去の年はそのまま残る
-- 書く人には年ごとのページ（例: `/2027/`）の URL を記事の冒頭に貼ってもらう（トップは翌年に変わるため）
-
-## 手元で動かす
+### 手元で確認する
 
 ```bash
 pnpm install
-pnpm dev   # http://localhost:5173/nislab-advent-calendar/
+pnpm dev
 ```
