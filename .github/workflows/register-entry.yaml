@@ -1,0 +1,52 @@
+name: 記事を登録
+
+on:
+  workflow_dispatch:
+    inputs:
+      day:
+        description: 担当日（1〜25）
+        required: true
+        type: number
+      url:
+        description: 公開したZenn記事のURL
+        required: true
+        type: string
+
+concurrency:
+  group: register-entry
+  queue: max
+
+jobs:
+  register:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: 選択したブランチを確認
+        if: github.ref != 'refs/heads/main'
+        run: |
+          echo 'Branch で main を選んで実行してください。' | tee -a "$GITHUB_STEP_SUMMARY"
+          exit 1
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/heads/main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: カレンダーに記事を追加
+        env:
+          ARTICLE_DAY: ${{ inputs.day }}
+          ARTICLE_URL: ${{ inputs.url }}
+          TZ: Asia/Tokyo
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          node scripts/add-entry.mjs --no-overwrite "$ARTICLE_DAY" "$ARTICLE_URL"
+
+  deploy:
+    needs: register
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/deploy.yaml

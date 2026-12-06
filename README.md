@@ -10,7 +10,13 @@ Zenn（https://zenn.dev/p/nislab ）に書いた記事へのリンクを並べ�
 
 パッケージマネージャは pnpm。
 
-## 記事を追加する（ファシの作業）
+## 記事を追加する
+
+Zennの「nislab」で記事を公開したら、GitHubの [記事を登録](https://github.com/nisk-doshisha/nislab-advent-calendar/actions/workflows/register-entry.yaml) を開き、**Run workflow** を押す。担当日（1〜25）と記事URLを入力して実行すると、カレンダーに自動で反映される。結果は実行画面の **Summary** から確認できる。
+
+別の記事が登録済みの日は上書きしない。Actionsを実行できない場合は、担当日と記事URLをファシに共有する。
+
+### コマンドで追加する（ファシの作業）
 
 書いた人から記事の URL が届いたら、何日目かと URL を渡して1行打つだけ。
 

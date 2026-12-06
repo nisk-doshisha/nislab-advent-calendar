@@ -9,16 +9,20 @@
 // タイトル・著者名・アイコンは Zenn から自動で取得する。
 // 同じ日付の記事がすでにあれば上書きする。
 
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { appendFileSync, existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TOTAL_DAYS = 25;
+const articleUrlPattern = /^(?:https?:\/\/)?zenn\.dev\/[^/?#]+\/articles\/([A-Za-z0-9_-]+)(?=[/?#]|$)/;
 
 const fail = (msg) => {
   console.error(`✖ ${msg}`);
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    appendFileSync(process.env.GITHUB_STEP_SUMMARY, `記事を登録できませんでした。${msg}\n`);
+  }
   process.exit(1);
 };
 
@@ -33,6 +37,7 @@ if (!existsSync(dataPath)) {
 const args = process.argv.slice(2);
 // push せずに試すときは `pnpm add-entry:dry 3 URL` を使う。
 const noPush = args.includes('--no-push');
+const noOverwrite = args.includes('--no-overwrite');
 const [dayArg, urlArg] = args.filter((a) => !a.startsWith('--'));
 
 const day = Number(dayArg);
@@ -40,9 +45,19 @@ if (!Number.isInteger(day) || day < 1 || day > TOTAL_DAYS || !urlArg) {
   fail(`使い方: pnpm add-entry <日付(1〜${TOTAL_DAYS})> <ZennのURL>\n  例: pnpm add-entry 3 https://zenn.dev/nislab/articles/xxxxxxxx`);
 }
 
-const match = urlArg.match(/zenn\.dev\/[^/]+\/articles\/([A-Za-z0-9_-]+)/);
-if (!match) fail(`ZennのURLとして読めませんでした: ${urlArg}`);
+const match = urlArg.trim().match(articleUrlPattern);
+if (!match) fail('Zennの記事URLを入力してください。');
 const slug = match[1];
+
+const data = JSON.parse(readFileSync(dataPath, 'utf8'));
+const previous = data.entries.find((e) => e.day === day);
+if (noOverwrite && previous) {
+  if (previous.url?.match(articleUrlPattern)?.[1] !== slug) {
+    fail(`${day}日目は別の記事が登録済みです。担当日を確認してください。`);
+  }
+  console.log(`✔ ${year}年 ${day}日目にはこの記事が登録済みです。`);
+  process.exit(0);
+}
 
 const res = await fetch(`https://zenn.dev/api/articles/${slug}`);
 if (res.status === 404) fail('記事が見つかりません。まだ公開されていないか、URLが間違っています。');
@@ -57,8 +72,6 @@ const entry = {
   url: `https://zenn.dev${article.path}`,
 };
 
-const data = JSON.parse(readFileSync(dataPath, 'utf8'));
-const previous = data.entries.find((e) => e.day === day);
 data.entries = [...data.entries.filter((e) => e.day !== day), entry].sort((a, b) => a.day - b.day);
 writeFileSync(dataPath, JSON.stringify(data, null, 2) + '\n');
 
@@ -82,6 +95,9 @@ if (noPush) {
   try {
     git('push', '-q');
   } catch {
+    if (process.env.GITHUB_ACTIONS === 'true') {
+      fail('main への反映に失敗しました。実行ログを確認してください。');
+    }
     fail('commit はできましたが push に失敗しました。`git pull --rebase` してから `git push` してください。');
   }
   console.log('\n✔ push しました。1〜2分でサイトに反映されます。');

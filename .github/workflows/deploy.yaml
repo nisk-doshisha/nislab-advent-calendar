@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read
@@ -12,13 +13,16 @@ permissions:
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  queue: max
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
       # package.json の packageManager に書いたバージョンの pnpm を入れる
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v4
@@ -41,3 +45,7 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: 公開結果を表示
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: echo "カレンダーを公開しました。 $PAGE_URL" >> "$GITHUB_STEP_SUMMARY"
