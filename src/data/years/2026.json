@@ -36,6 +36,13 @@
       "icon_url": "https://lh3.googleusercontent.com/a/AAcHTtfK4z-4LamccsJghu8cL7_ldhGuzfX-TzLnCnfoEF9z=s96-c",
       "title": "令和8年、まだ人類はタイピングしてるの？",
       "url": "https://zenn.dev/nislab/articles/33b88ab2d70f88"
+    },
+    {
+      "day": 8,
+      "author": "sk8",
+      "icon_url": "https://lh3.googleusercontent.com/a/ACg8ocJPHWtoRJgudCYVn3yIlKj-2vJ16yNv17l2M6fLe4kTVj8IRg=s250-c",
+      "title": "LINEの通知をローカルLLMに読ませて、予定だけ拾うAndroidアプリを作った",
+      "url": "https://zenn.dev/nislab/articles/7c92efdd757d51"
     }
   ]
 }
