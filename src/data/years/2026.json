@@ -71,6 +71,13 @@
       "icon_url": "https://res.cloudinary.com/zenn/image/fetch/s--S4DNWLOe--/c_limit%2Cf_auto%2Cfl_progressive%2Cq_auto%2Cw_70/https://static.zenn.studio/user-upload/avatar/2a25a7da78.jpeg?_a=BACMTiAE",
       "title": "現地で給与計算機能を磨いた3日間のFDE体験",
       "url": "https://zenn.dev/nislab/articles/agripass-fde"
+    },
+    {
+      "day": 11,
+      "author": "michel",
+      "icon_url": "https://res.cloudinary.com/zenn/image/fetch/s--Vj56f7nW--/c_limit%2Cf_auto%2Cfl_progressive%2Cq_auto%2Cw_70/https://static.zenn.studio/user-upload/avatar/f3d50ca338.jpeg?_a=BACMTiAE",
+      "title": "k8sを理解するためにkindの内部を覗いてみた",
+      "url": "https://zenn.dev/nislab/articles/573431da1c0eec"
     }
   ]
 }
