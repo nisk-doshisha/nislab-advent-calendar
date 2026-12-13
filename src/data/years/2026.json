@@ -78,6 +78,13 @@
       "icon_url": "https://res.cloudinary.com/zenn/image/fetch/s--Vj56f7nW--/c_limit%2Cf_auto%2Cfl_progressive%2Cq_auto%2Cw_70/https://static.zenn.studio/user-upload/avatar/f3d50ca338.jpeg?_a=BACMTiAE",
       "title": "k8sを理解するためにkindの内部を覗いてみた",
       "url": "https://zenn.dev/nislab/articles/573431da1c0eec"
+    },
+    {
+      "day": 12,
+      "author": "pooh27",
+      "icon_url": "https://lh3.googleusercontent.com/a/ACg8ocLVHLJMUhQlmYkFvxwDHZ5wQkUpvIzxtc4aG7IzximKUIDdIQ=s250-c",
+      "title": "AIを使っても結果が出ないのは、「基準」がないからだった",
+      "url": "https://zenn.dev/nislab/articles/815fe572ad754e"
     }
   ]
 }
