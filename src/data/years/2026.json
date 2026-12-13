@@ -85,6 +85,13 @@
       "icon_url": "https://lh3.googleusercontent.com/a/ACg8ocLVHLJMUhQlmYkFvxwDHZ5wQkUpvIzxtc4aG7IzximKUIDdIQ=s250-c",
       "title": "AIを使っても結果が出ないのは、「基準」がないからだった",
       "url": "https://zenn.dev/nislab/articles/815fe572ad754e"
+    },
+    {
+      "day": 13,
+      "author": "nanami",
+      "icon_url": "https://lh3.googleusercontent.com/a/ACg8ocLFSp_n5iW_Me40ZjFom-QtdEOO0hcfRCJiN1tS8sCaXXJ5og=s250-c",
+      "title": "Claude Code × AWS で研究するときに決めた5つのルール",
+      "url": "https://zenn.dev/nislab/articles/47b73c0cb8e232"
     }
   ]
 }
