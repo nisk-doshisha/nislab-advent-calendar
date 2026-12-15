@@ -92,6 +92,13 @@
       "icon_url": "https://lh3.googleusercontent.com/a/ACg8ocLFSp_n5iW_Me40ZjFom-QtdEOO0hcfRCJiN1tS8sCaXXJ5og=s250-c",
       "title": "Claude Code × AWS で研究するときに決めた5つのルール",
       "url": "https://zenn.dev/nislab/articles/47b73c0cb8e232"
+    },
+    {
+      "day": 15,
+      "author": "Kotaro",
+      "icon_url": "https://res.cloudinary.com/zenn/image/fetch/s--IuwtOFzO--/c_limit%2Cf_auto%2Cfl_progressive%2Cq_auto%2Cw_70/https://static.zenn.studio/user-upload/avatar/4d83f59436.jpeg?_a=BACMTiAE",
+      "title": "AIに重複したテストを書かせないために",
+      "url": "https://zenn.dev/nislab/articles/54545ded59d726"
     }
   ]
 }
