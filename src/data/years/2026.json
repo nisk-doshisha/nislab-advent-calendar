@@ -106,6 +106,13 @@
       "icon_url": "https://res.cloudinary.com/zenn/image/fetch/s--IuwtOFzO--/c_limit%2Cf_auto%2Cfl_progressive%2Cq_auto%2Cw_70/https://static.zenn.studio/user-upload/avatar/4d83f59436.jpeg?_a=BACMTiAE",
       "title": "AIに重複したテストを書かせないために",
       "url": "https://zenn.dev/nislab/articles/54545ded59d726"
+    },
+    {
+      "day": 16,
+      "author": "すぎ",
+      "icon_url": "https://res.cloudinary.com/zenn/image/fetch/s--Pz0MZUWf--/c_limit%2Cf_auto%2Cfl_progressive%2Cq_auto%2Cw_70/https://static.zenn.studio/user-upload/avatar/162123a1d9.jpeg?_a=BACMTiAE",
+      "title": "LLM同士って仲良いの？GPT・Gemini・Claudeに互いの第一印象を聞いてみた",
+      "url": "https://zenn.dev/nislab/articles/llm-relationships-2026"
     }
   ]
 }
