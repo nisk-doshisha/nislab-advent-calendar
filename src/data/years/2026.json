@@ -127,6 +127,13 @@
       "icon_url": "https://lh3.googleusercontent.com/a/ACg8ocJEKEhD1_12ITBKp0kG6fYh-sDf9RrXSRUlA7A9REH5OFZ7e_Qm=s250-c",
       "title": "# VRで現実を再現するなら、どこまで嘘をついていいのか？",
       "url": "https://zenn.dev/nislab/articles/828ee74457e2fd"
+    },
+    {
+      "day": 19,
+      "author": "motoki",
+      "icon_url": "https://res.cloudinary.com/zenn/image/fetch/s--tERFGRHv--/c_limit%2Cf_auto%2Cfl_progressive%2Cq_auto%2Cw_70/https://static.zenn.studio/user-upload/avatar/e09d4d999d.jpeg?_a=BACMTiAE",
+      "title": "ProlificのタスクをPythonから作ってみる",
+      "url": "https://zenn.dev/nislab/articles/e32d4ea1843241"
     }
   ]
 }
