@@ -148,6 +148,13 @@
       "icon_url": "https://res.cloudinary.com/zenn/image/fetch/s--o3Dzlm_W--/c_limit%2Cf_auto%2Cfl_progressive%2Cq_auto%2Cw_70/https://static.zenn.studio/user-upload/avatar/71959a2403.jpeg?_a=BACMTiAE",
       "title": "GitHubのプロフィールを季節ごとに自動で着せ替える",
       "url": "https://zenn.dev/nislab/articles/1795ebc75b52b8"
+    },
+    {
+      "day": 23,
+      "author": "hinata",
+      "icon_url": "https://lh3.googleusercontent.com/a/ACg8ocLq0gTmqxg6sgLt5X3NNEd7vNCfcVwoO7oSQzcRyooGy4g2uQ=s250-c",
+      "title": "グラフ作成はどこまでAIに任せられる？Gemini・GPT・Claudeで3段階のCSVを比較してみた",
+      "url": "https://zenn.dev/nislab/articles/faae8639456362"
     }
   ]
 }
