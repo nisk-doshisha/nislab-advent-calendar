@@ -155,6 +155,13 @@
       "icon_url": "https://lh3.googleusercontent.com/a/ACg8ocLq0gTmqxg6sgLt5X3NNEd7vNCfcVwoO7oSQzcRyooGy4g2uQ=s250-c",
       "title": "グラフ作成はどこまでAIに任せられる？Gemini・GPT・Claudeで3段階のCSVを比較してみた",
       "url": "https://zenn.dev/nislab/articles/faae8639456362"
+    },
+    {
+      "day": 24,
+      "author": "ryo",
+      "icon_url": "https://lh3.googleusercontent.com/a/ACg8ocKE3TcSFBPmr3vChzaPih0OCfGzb0pntGFTFdgEa1eCCujRhLrM=s250-c",
+      "title": "AIが読めないフォントをAIに読ませてみた",
+      "url": "https://zenn.dev/nislab/articles/b8d44ad0aca0fe"
     }
   ]
 }
